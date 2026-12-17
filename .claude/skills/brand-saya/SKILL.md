@@ -5,6 +5,8 @@ description: The user's own brand (colours, font, tone of language, logo). Read 
 
 # Brand saya
 
+**Brand aktif projek ini: S Asia.** Baca `BRAND.md` di akar repo dan ikut semua peraturannya (warna, font, logo, corak, aliran semakan). `BRAND.md` mengatasi borang kosong di bawah.
+
 Isi bahagian ini sendiri. Selagi masih kosong, Claude guna warna biasa dalam template.
 
 ## Nama brand
