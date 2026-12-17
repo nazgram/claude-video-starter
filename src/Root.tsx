@@ -4,6 +4,7 @@ import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 import { Promo } from "./Promo";
 import { SAsiaTypo } from "./SAsiaTypo";
+import { VoiceoverDemo, calculateVoMetadata, voDemoSchema } from "./vo/VoiceoverDemo";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -34,6 +35,28 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+      />
+      {/* Video dengan voice-over. Jana suara dulu: npm run vo -- --script voiceover/demo.json --voice yati */}
+      <Composition
+        id="VoiceoverDemo"
+        component={VoiceoverDemo}
+        schema={voDemoSchema}
+        calculateMetadata={calculateVoMetadata}
+        durationInFrames={300}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          timingFile: "vo/demo-yati/timing.json",
+          voVolume: 1,
+          musicFile: "sfx/pad.wav",
+          musicVolume: 0.35,
+          duckTo: 0.35,
+          sfxFile: "sfx/whoosh.wav",
+          sfxVolume: 0.45,
+          showSubtitles: true,
+          tailSec: 0.8,
+        }}
       />
       <Folder name="Elements">
         <Composition

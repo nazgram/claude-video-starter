@@ -51,5 +51,5 @@ This repo is **public**: never commit logos, product images, raw footage, unpubl
 - Reply to the user in simple Bahasa Melayu (see `CLAUDE.md`).
 
 ## Rendering in the cloud container
-- Remotion cannot download its own Chrome here. Use `--browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` (path may change; `find /opt/pw-browsers -name chrome`).
+- Remotion cannot download its own Chrome here; `remotion.config.ts` (from main) now points it at the container Chromium automatically.
 - Brand logo/pattern go in `public/brand/` (git-ignored). Poppins TTFs are in `public/fonts/` (OFL).
