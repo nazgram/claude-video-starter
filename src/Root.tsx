@@ -3,6 +3,7 @@ import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 import { Promo } from "./Promo";
+import { SAsiaTypo } from "./SAsiaTypo";
 import { VoiceoverDemo, calculateVoMetadata, voDemoSchema } from "./vo/VoiceoverDemo";
 
 // Each <Composition> is an entry in the sidebar!
@@ -25,6 +26,15 @@ export const RemotionRoot: React.FC = () => {
           textColor: "#1B1B2F",
           accentColor: "#FF7A59",
         }}
+      />
+      {/* S Asia: video tipografi 15 saat, 9:16 */}
+      <Composition
+        id="SAsiaTypo"
+        component={SAsiaTypo}
+        durationInFrames={450}
+        fps={30}
+        width={1080}
+        height={1920}
       />
       {/* Video dengan voice-over. Jana suara dulu: npm run vo -- --script voiceover/demo.json --voice yati */}
       <Composition
