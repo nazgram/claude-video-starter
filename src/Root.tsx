@@ -19,8 +19,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{
-          titleText: "Selamat Datang",
-          subText: "Video pertama saya dari phone",
+          titleText: "Semangat Kerja",
+          subText: "Buat yang terbaik, sikit-sikit lama-lama jadi bukit",
           bgColor: "#FFF4E6",
           textColor: "#1B1B2F",
           accentColor: "#FF7A59",
