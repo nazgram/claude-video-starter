@@ -44,7 +44,14 @@ export const SalesCompare: React.FC<SalesCompareProps> = ({
   const total26 = both.reduce((s, r) => s + r.b, 0);
   const diff = total26 - total25;
   const pct = total25 ? (diff / total25) * 100 : 0;
-  const period = both.length ? `${both[0].m}–${both[both.length - 1].m}` : "";
+  // Kalau belum ada data 2025, tunjuk jumlah 2026 sahaja.
+  const only26 = months
+    .map((m, i) => ({ m, b: sales2026[i] }))
+    .filter((r): r is { m: string; b: number } => r.b != null);
+  const has25 = both.length > 0;
+  const shown = has25 ? both : only26;
+  const period = shown.length ? `${shown[0].m}–${shown[shown.length - 1].m}` : "";
+  const total26Only = only26.reduce((s, r) => s + r.b, 0);
 
   const max = Math.max(
     ...months.flatMap((_, i) => [sales2025[i] ?? 0, sales2026[i] ?? 0]),
@@ -157,10 +164,13 @@ export const SalesCompare: React.FC<SalesCompareProps> = ({
           transform: `translateY(${interpolate(summaryIn, [0, 1], [60, 0])}px)`,
         }}
       >
-        {[
-          ["2025", total25, color2025],
-          ["2026", total26, color2026],
-        ].map(([label, v, c]) => (
+        {(has25
+          ? [
+              ["2025", total25, color2025],
+              ["2026", total26, color2026],
+            ]
+          : [["2026", total26Only, color2026]]
+        ).map(([label, v, c]) => (
           <div
             key={label as string}
             style={{
@@ -177,6 +187,7 @@ export const SalesCompare: React.FC<SalesCompareProps> = ({
             <span style={{ fontSize: 72, fontWeight: 800 }}>{fmt(v as number)}</span>
           </div>
         ))}
+        {has25 ? (
         <div
           style={{
             marginTop: 40,
@@ -196,6 +207,11 @@ export const SalesCompare: React.FC<SalesCompareProps> = ({
             {fmt(Math.abs(diff))}
           </div>
         </div>
+        ) : (
+          <div style={{ fontSize: 44, textAlign: "center", opacity: 0.7, marginTop: 20 }}>
+            {period} total · 2025 data pending
+          </div>
+        )}
       </div>
     </AbsoluteFill>
   );
