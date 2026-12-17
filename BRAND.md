@@ -31,7 +31,7 @@ This repo is **public**: never commit logos, product images, raw footage, unpubl
 - Three versions: **Primary** (large spaces), **Secondary** (medium/limited), **Icon** (very small). Respect the logo grid / clear space.
 - Never distort, recolour, rotate or restyle.
 - Files available in Drive: `S-Asia primary logo White.png` (white wordmark, for dark/red bg), `sasia x 5years logo-01.png` (5 Years of Joy lockup, light bg), `sasia x 5years logo-02.png` (same, white text for dark bg).
-- ⚠️ Open question: the CI PDF shows a lowercase "saudagaar asia" wordmark, while the logo files and outro use "S Asia" (custom A). Treat "S Asia" files as current until confirmed.
+- **Use the new "S Asia" identity, not "saudagaar asia"** (confirmed by the user 2026-12-17). The lowercase "saudagaar asia" wordmark in the CI PDF is the old one; colours, Poppins and the mark still apply.
 - Missing: standalone primary logo for light backgrounds (dark wordmark), secondary and icon logo files, vector (SVG/AI) logo.
 
 ## Graphic elements
@@ -49,3 +49,7 @@ This repo is **public**: never commit logos, product images, raw footage, unpubl
 - Never invent facts, prices, claims, testimonials or assets. Check safe areas for the target platform.
 - Do not commit rendered videos automatically (this overrides the auto-commit step in `buat-video` for brand work, because the repo is public). Deliver via Drive / project files unless the user approves otherwise.
 - Reply to the user in simple Bahasa Melayu (see `CLAUDE.md`).
+
+## Rendering in the cloud container
+- Remotion cannot download its own Chrome here. Use `--browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` (path may change; `find /opt/pw-browsers -name chrome`).
+- Brand logo/pattern go in `public/brand/` (git-ignored). Poppins TTFs are in `public/fonts/` (OFL).
