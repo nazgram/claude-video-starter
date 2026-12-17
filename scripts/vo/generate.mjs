@@ -35,10 +35,15 @@ if (!v) { console.error(`Unknown voice "${voiceKey}". Vendored voices: ${Object.
 const script = readJson(a.script);
 const name = a.name || a.script.replace(/^.*\//, '').replace(/\.json$/, '');
 const out = a.out || join(ROOT, 'public', 'vo', `${name}-${voiceKey}`);
-const baseSpeed = Number(a.speed || script.speed || 1);
+const baseSpeed = Number(a.speed || script.speed || 0.92); // 0.9-0.95 sounds less rushed (Kecil README)
 const lexicon = loadLexicon();
 
-const { loadTTS, createG2P, normalize, SAMPLE_RATE } = await import('@suarify/kecil-tts');
+const { loadTTS, createG2P, normalize, applyEffects, SAMPLE_RATE } = await import('@suarify/kecil-tts');
+// Voice colour. Presets from Kecil TTS: "Warm + presence", "Small room", "Smooth the robot (try)", ...
+// or a JSON knob object. Script field "effects" or --effects. "none" turns it off.
+const NATURAL = { preset: 'Warm + presence', rvM: 0.07, rvD: 0.4 };
+const fxArg = a.effects ?? script.effects ?? NATURAL;
+const effects = fxArg === 'none' ? null : (typeof fxArg === 'string' && fxArg.trim().startsWith('{') ? JSON.parse(fxArg) : fxArg);
 const tts = await loadTTS({ model: v.folder, local: true, modelRoot: MODELS_DIR + '/', device: 'cpu', dtype: v.dtype || 'q8' });
 const g2p = createG2P();
 const phonemeCount = (t) => g2p.phonemize(normalize(t)).replace(/[\s,.!?;:]/g, '').length || 1;
@@ -65,7 +70,7 @@ for (const line of script.lines) {
   });
   console.log(`  ${line.id}  ${dur.toFixed(2)}s  (${Date.now() - t0} ms)  "${spoken}"`);
   parts.push(clip); cursor += dur;
-  const gap = Number(line.pauseAfter ?? 0.35);
+  const gap = Number(line.pauseAfter ?? script.pauseAfter ?? 0.45) * Number(a.pauseScale || 1);
   parts.push(new Float32Array(Math.round(gap * SAMPLE_RATE))); cursor += gap;
 }
 
@@ -73,7 +78,7 @@ const total = parts.reduce((n, p) => n + p.length, 0);
 const all = new Float32Array(total); let o = 0;
 for (const p of parts) { all.set(p, o); o += p.length; }
 const wavPath = join(out, 'voiceover.wav');
-writeFileSync(wavPath, encodeWav16(normalizePeak(all), SAMPLE_RATE));
+writeFileSync(wavPath, encodeWav16(normalizePeak(effects ? applyEffects(all, { sampleRate: SAMPLE_RATE, effects }) : all), SAMPLE_RATE));
 
 // Measure the real file, not our arithmetic.
 const measured = probeDuration(wavPath);
