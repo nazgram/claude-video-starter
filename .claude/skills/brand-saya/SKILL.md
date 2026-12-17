@@ -5,24 +5,12 @@ description: The user's own brand (colours, font, tone of language, logo). Read 
 
 # Brand saya
 
-Isi bahagian ini sendiri. Selagi masih kosong, Claude guna warna biasa dalam template.
+Jenama aktif: **S Asia (Saudagaar Asia)**.
 
-## Nama brand
-[tulis nama brand anda]
+Peraturan penuh ada dalam `BRAND.md` di root repo. Baca fail itu dahulu sebelum buat video, dan ikut garis panduan `VIDEO-CREATIVE-GUIDELINES.md` dalam Google Drive.
 
-## Warna
-- Warna latar: [contoh #FFF4E6]
-- Warna teks: [contoh #1B1B2F]
-- Warna aksen: [contoh #FF7A59]
-
-## Font
-[contoh: Arial untuk semua teks]
-
-## Nada bahasa
-[contoh: mesra, santai, guna bahasa harian, tiada bahasa kasar]
-
-## Logo
-[letak fail logo dalam folder public/ dan tulis namanya di sini, contoh public/logo.png]
-
-## Cara isi paling mudah
-Dalam session Claude, taip: "Tolong isi fail brand-saya. Brand saya ialah [ceritakan brand anda]."
+## Ringkas
+- Warna: merah `#DB0032`, turquoise `#00BBB4`, hitam `#000000` / `#231F20`, putih `#FFFFFF`
+- Font: Poppins (semua berat)
+- Nada: mesra tapi profesional. Nilai: tenaga, kemajuan, perpaduan
+- Logo: jangan ubah warna, bentuk atau susunan. Muat turun dari Drive bila perlu, jangan commit ke repo (repo ini public)
