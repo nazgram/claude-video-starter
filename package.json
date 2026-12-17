@@ -14,7 +14,9 @@
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "remotion": "4.0.538",
-    "zod": "4.5.4"
+    "zod": "4.5.4",
+    "@suarify/kecil-tts": "0.1.17",
+    "@huggingface/transformers": "3.8.1"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.538",
@@ -28,7 +30,13 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "vo:setup": "node scripts/vo/setup.mjs",
+    "vo": "node scripts/vo/generate.mjs",
+    "vo:check": "node scripts/vo/check-pronunciation.mjs",
+    "vo:record": "node scripts/vo/recording.mjs",
+    "vo:edge": "node scripts/vo/edge.mjs",
+    "vo:sfx": "node scripts/vo/make-sfx.mjs"
   },
   "allowScripts": {
     "esbuild": false
