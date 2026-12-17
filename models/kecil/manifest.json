@@ -1,0 +1,8 @@
+{
+  "_readme": "Vendored Kecil TTS voices. Filled and pinned by: node scripts/vo/setup.mjs --pin (needs huggingface.co once). Each voice is about 8.5 MB.",
+  "attribution": "Voice: Kecil TTS by Suarify (https://github.com/suarify/kecil-tts-js), model licensed CC BY 4.0. Synthetic voice.",
+  "voices": {
+    "yati": { "gender": "female", "repo": "Suarify/kecil-tts-yati-v0.5.0", "folder": "kecil-tts-yati-v0.5.0", "license": "CC BY 4.0", "dtype": "q8" },
+    "michael": { "gender": "male", "repo": "Suarify/kecil-tts-michael-v0.3.1", "folder": "kecil-tts-michael-v0.3.1", "license": "CC BY 4.0", "dtype": "q8" }
+  }
+}

@@ -10,6 +10,8 @@ Projek video yang sudah siap. Anda cuma beritahu Claude apa yang anda mahu, dan 
 | **`src/Promo.tsx`** | Video contoh menegak 9:16 untuk Reels dan TikTok. Teks dan warna boleh diubah |
 | **`.claude/skills/buat-video`** | Buku resipi: ajar Claude cara ubah dan render video di sini |
 | **`.claude/skills/brand-saya`** | Borang kosong untuk warna, font dan gaya bahasa anda. **Isi fail ini dahulu** |
+| **`.claude/skills/voiceover`** | Resipi suara latar: AI suara BM lelaki/perempuan (percuma), atau rakaman suara anda sendiri, dengan sari kata ikut masa sebenar |
+| **`models/kecil/`** | Model suara Kecil TTS (≈8 MB setiap satu), sudah ada dalam repo supaya berfungsi dari phone |
 | **`.claude/skills/remotion-...`** | Skill rasmi Remotion untuk asas, caption dan render |
 | **`.claude/settings.json`** | Pasang semua alat secara automatik bila session Claude bermula |
 | **`videos/`** | Tempat video siap disimpan |
@@ -24,6 +26,23 @@ Projek video yang sudah siap. Anda cuma beritahu Claude apa yang anda mahu, dan 
 4. **Taip arahan pertama**, contohnya:
    > Tukar tajuk video kepada "Selamat Hari Raya", tukar warna latar kepada hijau, kemudian render video.
 5. **Ambil video.** Claude simpan video dalam folder `videos/`. Buka folder itu di app GitHub atau github.com dan download ke phone.
+
+## Suara latar (voice-over) percuma
+
+Taip dalam session Claude, contohnya:
+> Buat video 15 saat dengan suara latar perempuan. Skrip: "..."
+
+Claude akan:
+1. Semak sebutan nama jenama (boleh dibetulkan dalam `scripts/vo/pronunciation.json`)
+2. Jana suara dengan **Kecil TTS**: `yati` (perempuan) atau `michael` (lelaki). Percuma, tiada API key, jalan dalam cloud
+3. Ukur tempoh suara sebenar, kemudian susun teks, animasi dan sari kata ikut suara
+4. Campur suara, muzik dan bunyi kesan secara berasingan, kemudian render MP4
+
+Nak guna suara sendiri? Rakam dengan Voice Memos (berhenti sekejap antara ayat), upload ke session, dan minta Claude guna rakaman itu.
+
+Arahan teknikal: `npm run vo:setup`, `npm run vo:check`, `npm run vo`, `npm run vo:record`, `npm run vo:sfx`. Lihat `.claude/skills/voiceover/SKILL.md`.
+
+Kredit wajib bila guna suara AI: *Voice: Kecil TTS by Suarify, CC BY 4.0.*
 
 ## Tips
 
