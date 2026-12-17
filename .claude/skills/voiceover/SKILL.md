@@ -31,7 +31,8 @@ The user is a beginner on a phone. Reply in simple Bahasa Melayu. Never use a pa
 - Talking-head or interview footage: keep the speaker's own audio. Add narration only if the user asks to replace or add it.
 - Do not commit company recordings, scripts for unpublished campaigns or rendered videos to a public repo. `public/vo/` and `public/sfx/` are git-ignored. Deliver files through the project files / Drive.
 - Do not invent facts in the script. Disclose synthetic voices when the platform or client requires it.
-- If `npm run vo:setup` reports missing models, run `git pull`; models live in the repo so no Hugging Face access is needed. If a model must be re-downloaded, `huggingface.co` and `cas-bridge.xethub.hf.co` must be allowed in the cloud environment.
+- If `npm run vo:setup` reports missing models, run `git pull`; models live in the repo so no Hugging Face access is needed. If a model must be re-downloaded, `huggingface.co` and `us.aws.cdn.hf.co` (where Hugging Face redirects model files) must be allowed in the cloud environment.
+- Edge TTS (optional, `npm run vo:edge`) needs `speech.platform.bing.com` allowed and `pip install edge-tts==7.4.2`. `scripts/vo/edge_tts_run.py` makes it trust the cloud proxy certificate. Unofficial service: not for confidential scripts or guaranteed commercial use.
 
 ## Licences (keep in the video description or credits when using Kecil TTS)
 "Voice: Kecil TTS by Suarify, CC BY 4.0." Package `@suarify/kecil-tts` is Apache-2.0; its Malay G2P lexicon is CC BY-SA 4.0 (Wiktionary). Model lineage: Paradee-8M (Apache-2.0), Kokoro-82M (Apache-2.0), Chatterbox (MIT). Details in `models/kecil/NOTICE.md`.

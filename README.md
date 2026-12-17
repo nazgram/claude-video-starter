@@ -42,6 +42,10 @@ Nak guna suara sendiri? Rakam dengan Voice Memos (berhenti sekejap antara ayat),
 
 Arahan teknikal: `npm run vo:setup`, `npm run vo:check`, `npm run vo`, `npm run vo:record`, `npm run vo:sfx`. Lihat `.claude/skills/voiceover/SKILL.md`.
 
+Sudah diuji dalam session cloud Claude Code (17 Dis 2026): model dimuat turun, suara yati dan michael dijana (kira-kira 2 saat), dan video 9:16 dengan suara, sari kata dan muzik dirender (kira-kira 30 saat setiap satu). Model suara disimpan dalam repo (`models/kecil/`), jadi session baru tak perlu muat turun lagi.
+
+Pilihan tambahan: **Edge TTS** (`npm run vo:edge`, suara `ms-MY-YasminNeural` / `ms-MY-OsmanNeural`). Ia perlukan internet ke Microsoft, tiada jaminan dan tiada lesen komersial yang jelas. Jangan guna untuk skrip sulit.
+
 Kredit wajib bila guna suara AI: *Voice: Kecil TTS by Suarify, CC BY 4.0.*
 
 ## Tips

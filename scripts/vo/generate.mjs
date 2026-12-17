@@ -15,6 +15,7 @@ import { join, relative } from 'node:path';
 import {
   args, readJson, writeJson, loadLexicon, applyLexicon, encodeWav16, probeDuration,
   trimSilence, findPauses, splitChunks, timeChunks, MANIFEST, MODELS_DIR, ROOT,
+  normalizePeak,
 } from './lib.mjs';
 
 const a = args();
@@ -64,7 +65,7 @@ const total = parts.reduce((n, p) => n + p.length, 0);
 const all = new Float32Array(total); let o = 0;
 for (const p of parts) { all.set(p, o); o += p.length; }
 const wavPath = join(out, 'voiceover.wav');
-writeFileSync(wavPath, encodeWav16(all, SAMPLE_RATE));
+writeFileSync(wavPath, encodeWav16(normalizePeak(all), SAMPLE_RATE));
 
 // Measure the real file, not our arithmetic.
 const measured = probeDuration(wavPath);

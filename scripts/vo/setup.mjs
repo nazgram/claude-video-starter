@@ -45,7 +45,7 @@ async function ensureVoice(key, v) {
     if (a.pin) { v.revision = list.sha; v.files = files; }
     ok(`${key} downloaded from ${v.repo}@${list.sha.slice(0, 10)} (${wanted.length} files)`);
   } catch (e) {
-    bad(`${key}: model missing and Hugging Face not reachable. Allow huggingface.co (+ cas-bridge.xethub.hf.co) in the cloud environment, or pull the repo again.`);
+    bad(`${key}: model missing and Hugging Face not reachable. Allow huggingface.co (+ us.aws.cdn.hf.co) in the cloud environment, or pull the repo again.`);
   }
 }
 
@@ -59,6 +59,12 @@ catch (e) { bad(`onnxruntime-node failed to load: ${e.message}`); }
 const manifest = readJson(MANIFEST);
 for (const [key, v] of Object.entries(manifest.voices)) await ensureVoice(key, v);
 if (a.pin) { writeJson(MANIFEST, manifest); ok('manifest.json pinned'); }
+
+// Built-in music bed + whoosh (generated in JS, licence-free). VoiceoverDemo needs them.
+if (!existsSync(join(MODELS_DIR, '..', '..', 'public', 'sfx', 'pad.wav'))) {
+  try { execFileSync(process.execPath, [join(dirname(new URL(import.meta.url).pathname), 'make-sfx.mjs')], { stdio: 'ignore' }); ok('SFX generated (public/sfx)'); }
+  catch (e) { bad(`make-sfx failed: ${e.message}`); }
+} else ok('SFX ready (public/sfx)');
 
 const chrome = findChrome();
 chrome ? ok(`Chrome for Remotion: ${chrome}`) : bad('No local Chrome found; Remotion will try to download one (blocked in default cloud sessions).');

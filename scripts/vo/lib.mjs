@@ -181,3 +181,13 @@ export function findChrome() {
   } catch {}
   return c.find((p) => existsSync(p)) || null;
 }
+
+// Scale so the loudest sample sits at `target` (0.89 ≈ -1 dBFS). TTS models output quiet audio
+// (peaks around -10 to -14 dBFS), which sounds weak next to music on a phone speaker.
+export function normalizePeak(samples, target = 0.89) {
+  let peak = 0; for (const v of samples) peak = Math.max(peak, Math.abs(v));
+  if (peak < 1e-4) return samples;
+  const g = target / peak; const out = new Float32Array(samples.length);
+  for (let i = 0; i < samples.length; i++) out[i] = samples[i] * g;
+  return out;
+}
