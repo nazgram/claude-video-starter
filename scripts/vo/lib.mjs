@@ -28,10 +28,14 @@ export function args(argv = process.argv.slice(2)) {
 }
 
 // ---- Pronunciation: display text stays as written, TTS text gets respellings ----
-export function loadLexicon() {
+// engine 'kecil' (default) uses "say"; engine 'edge' uses only "edge" respellings, because Edge's
+// neural voices already read English words and acronyms correctly and Kecil respellings can sound odd.
+export function loadLexicon(engine = 'kecil') {
   if (!existsSync(LEXICON)) return [];
   const lex = readJson(LEXICON);
-  return Object.entries(lex.terms || {}).map(([term, v]) => ({ term, say: typeof v === 'string' ? v : v.say, note: v.note }))
+  return Object.entries(lex.terms || {})
+    .map(([term, v]) => ({ term, say: engine === 'edge' ? (typeof v === 'string' ? undefined : v.edge) : (typeof v === 'string' ? v : v.say), note: v.note }))
+    .filter((e) => e.say)
     .sort((a, b) => b.term.length - a.term.length);
 }
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

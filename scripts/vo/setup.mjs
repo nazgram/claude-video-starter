@@ -15,6 +15,7 @@ const soft = !!a.soft;
 let problems = 0;
 const ok = (m) => console.log(`  ✓ ${m}`);
 const bad = (m) => { problems++; console.log(`  ✗ ${m}`); };
+const warn = (m) => console.log(`  ! ${m}`);
 
 const sha256 = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
 
@@ -65,6 +66,20 @@ if (!existsSync(join(MODELS_DIR, '..', '..', 'public', 'sfx', 'pad.wav'))) {
   try { execFileSync(process.execPath, [join(dirname(new URL(import.meta.url).pathname), 'make-sfx.mjs')], { stdio: 'ignore' }); ok('SFX generated (public/sfx)'); }
   catch (e) { bad(`make-sfx failed: ${e.message}`); }
 } else ok('SFX ready (public/sfx)');
+
+// Edge TTS (optional, most natural Malay voices). Needs speech.platform.bing.com allowed.
+const EDGE_VERSION = '7.4.2';
+const hasEdge = () => { try { execFileSync('python3', ['-c', 'import edge_tts'], { stdio: 'ignore' }); return true; } catch { return false; } };
+if (!hasEdge()) {
+  try { execFileSync('python3', ['-m', 'pip', 'install', '-q', '--disable-pip-version-check', `edge-tts==${EDGE_VERSION}`], { stdio: 'ignore' }); } catch {}
+}
+if (!hasEdge()) warn(`edge-tts not installed (pip install edge-tts==${EDGE_VERSION}). Kecil TTS still works.`);
+else {
+  let reachable = false;
+  try { execFileSync('curl', ['-s', '-o', '/dev/null', '--max-time', '8', 'https://speech.platform.bing.com'], { stdio: 'ignore' }); reachable = true; } catch {}
+  reachable ? ok(`Edge TTS ${EDGE_VERSION} ready (yasmin, osman)`)
+    : warn('Edge TTS installed but speech.platform.bing.com is blocked. Allow it in the cloud environment, or use Kecil TTS (yati, michael).');
+}
 
 const chrome = findChrome();
 chrome ? ok(`Chrome for Remotion: ${chrome}`) : bad('No local Chrome found; Remotion will try to download one (blocked in default cloud sessions).');

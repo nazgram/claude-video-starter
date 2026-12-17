@@ -2,6 +2,7 @@
 // Text -> Malay voice-over (Kecil TTS, CPU, offline) + measured timing for Remotion.
 //
 //   node scripts/vo/generate.mjs --script voiceover/demo.json --voice yati [--speed 1] [--out public/vo/demo-yati]
+//   --voice yasmin / osman runs Edge TTS instead (scripts/vo/edge.mjs).
 //
 // Script file:
 //   { "lines": [ { "id": "s1", "text": "Shown + spoken text.", "say": "optional spoken override",
@@ -19,8 +20,15 @@ import {
 } from './lib.mjs';
 
 const a = args();
-if (!a.script) { console.error('Usage: --script <file.json> [--voice yati|michael] [--speed 1] [--out dir]'); process.exit(1); }
+if (!a.script) { console.error('Usage: --script <file.json> [--voice yasmin|osman|yati|michael] [--speed 1] [--out dir]'); process.exit(1); }
 const voiceKey = a.voice || 'yati';
+// Edge voices (yasmin, osman or any *Neural name) are handled by edge.mjs with the same arguments.
+if (/^(yasmin|osman)$/i.test(voiceKey) || /Neural$/.test(voiceKey)) {
+  const { execFileSync } = await import('node:child_process');
+  try { execFileSync(process.execPath, [join(ROOT, 'scripts', 'vo', 'edge.mjs'), ...process.argv.slice(2)], { stdio: 'inherit' }); }
+  catch { console.error('Edge TTS failed (blocked network or edge-tts missing). Run npm run vo:setup, or use --voice yati / michael.'); process.exit(1); }
+  process.exit(0);
+}
 const manifest = readJson(MANIFEST);
 const v = manifest.voices[voiceKey];
 if (!v) { console.error(`Unknown voice "${voiceKey}". Vendored voices: ${Object.keys(manifest.voices).join(', ')}`); process.exit(1); }

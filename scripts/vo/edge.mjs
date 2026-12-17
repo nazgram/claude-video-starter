@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // OPTIONAL multilingual fallback: Microsoft Edge "Read aloud" voices via the edge-tts project.
-//   pip install edge-tts==7.4.2
-//   node scripts/vo/edge.mjs --script voiceover/demo.json --voice ms-MY-OsmanNeural   (male)
-//   node scripts/vo/edge.mjs --script voiceover/demo.json --voice ms-MY-YasminNeural  (female)
+//   pip install edge-tts==7.4.2   (npm run vo:setup does this)
+//   npm run vo:edge -- --script voiceover/demo.json --voice yasmin   (perempuan, ms-MY-YasminNeural)
+//   npm run vo:edge -- --script voiceover/demo.json --voice osman    (lelaki, ms-MY-OsmanNeural)
+//   Any other Edge voice name works too, e.g. --voice en-US-AvaNeural.
 // Caveats (read before using for a client or company video):
 //   * It calls an unofficial endpoint (speech.platform.bing.com). There is no API key, no SLA and
 //     no licence grant for commercial use; it can stop working at any time.
@@ -17,16 +18,19 @@ import { args, readJson, writeJson, loadLexicon, applyLexicon, ffmpeg, probeDura
 import { writeFileSync } from 'node:fs';
 
 const a = args();
-const voice = a.voice || 'ms-MY-YasminNeural';
+const ALIASES = { yasmin: 'ms-MY-YasminNeural', osman: 'ms-MY-OsmanNeural' };
+const short = (a.voice || 'yasmin').toLowerCase();
+const voice = ALIASES[short] || a.voice;
+const tag = ALIASES[short] ? short : voice;
 const script = readJson(a.script);
 const name = a.script.replace(/^.*\//, '').replace(/\.json$/, '');
-const out = a.out || join(ROOT, 'public', 'vo', `${name}-${voice}`);
-const lexicon = loadLexicon();
+const out = a.out || join(ROOT, 'public', 'vo', `${name}-${tag}`);
+const lexicon = loadLexicon('edge');
 const rate = 24000;
 mkdirSync(join(out, 'lines'), { recursive: true });
 const parts = [new Float32Array(Math.round(0.25 * rate))]; let cursor = 0.25; const lines = [];
 for (const line of script.lines) {
-  const spoken = line.say || applyLexicon(line.text, lexicon, line.pronounce || {});
+  const spoken = line.sayEdge || line.say || applyLexicon(line.text, lexicon, line.pronounceEdge || {});
   const mp3 = join(out, 'lines', `${line.id}.mp3`);
   execFileSync('python3', [join(ROOT, 'scripts', 'vo', 'edge_tts_run.py'), '--voice', voice, '--text', spoken, '--write-media', mp3, ...(a.rate ? ['--rate', a.rate] : [])], { stdio: ['ignore', 'ignore', 'inherit'] });
   const clip = trimSilence(decodeMono(mp3, rate), rate);

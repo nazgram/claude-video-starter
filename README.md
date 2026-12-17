@@ -10,7 +10,7 @@ Projek video yang sudah siap. Anda cuma beritahu Claude apa yang anda mahu, dan 
 | **`src/Promo.tsx`** | Video contoh menegak 9:16 untuk Reels dan TikTok. Teks dan warna boleh diubah |
 | **`.claude/skills/buat-video`** | Buku resipi: ajar Claude cara ubah dan render video di sini |
 | **`.claude/skills/brand-saya`** | Borang kosong untuk warna, font dan gaya bahasa anda. **Isi fail ini dahulu** |
-| **`.claude/skills/voiceover`** | Resipi suara latar: AI suara BM lelaki/perempuan (percuma), atau rakaman suara anda sendiri, dengan sari kata ikut masa sebenar |
+| **`.claude/skills/voiceover`** | Resipi suara latar: AI suara BM lelaki/perempuan (percuma, Edge TTS atau Kecil TTS), atau rakaman suara anda sendiri, dengan sari kata ikut masa sebenar |
 | **`models/kecil/`** | Model suara Kecil TTS (≈8 MB setiap satu), sudah ada dalam repo supaya berfungsi dari phone |
 | **`.claude/skills/remotion-...`** | Skill rasmi Remotion untuk asas, caption dan render |
 | **`.claude/settings.json`** | Pasang semua alat secara automatik bila session Claude bermula |
@@ -34,19 +34,34 @@ Taip dalam session Claude, contohnya:
 
 Claude akan:
 1. Semak sebutan nama jenama (boleh dibetulkan dalam `scripts/vo/pronunciation.json`)
-2. Jana suara dengan **Kecil TTS**: `yati` (perempuan) atau `michael` (lelaki). Percuma, tiada API key, jalan dalam cloud
+2. Jana suara AI Bahasa Melayu
 3. Ukur tempoh suara sebenar, kemudian susun teks, animasi dan sari kata ikut suara
 4. Campur suara, muzik dan bunyi kesan secara berasingan, kemudian render MP4
 
-Nak guna suara sendiri? Rakam dengan Voice Memos (berhenti sekejap antara ayat), upload ke session, dan minta Claude guna rakaman itu.
+| Suara | Lelaki / perempuan | Bila guna |
+|---|---|---|
+| `yasmin`, `osman` (Edge TTS) | perempuan, lelaki | **Pilihan utama.** Paling semula jadi. Perlu internet ke Microsoft |
+| `yati`, `michael` (Kecil TTS) | perempuan, lelaki | Bila Edge disekat, skrip sulit, atau kerja klien berbayar. Jalan tanpa internet, lesen jelas |
+| Rakaman anda sendiri | | Paling dipercayai. Rakam dengan Voice Memos, berhenti sekejap antara ayat, upload ke session |
 
-Arahan teknikal: `npm run vo:setup`, `npm run vo:check`, `npm run vo`, `npm run vo:record`, `npm run vo:sfx`. Lihat `.claude/skills/voiceover/SKILL.md`.
+Perhatian tentang Edge TTS: ia servis Microsoft yang tidak rasmi. Percuma dan tanpa API key, tetapi tiada jaminan, tiada lesen komersial yang jelas, dan teks skrip dihantar ke Microsoft. Jangan guna untuk skrip sulit.
 
-Sudah diuji dalam session cloud Claude Code (17 Dis 2026): model dimuat turun, suara yati dan michael dijana (kira-kira 2 saat), dan video 9:16 dengan suara, sari kata dan muzik dirender (kira-kira 30 saat setiap satu). Model suara disimpan dalam repo (`models/kecil/`), jadi session baru tak perlu muat turun lagi.
+### Sediakan cloud environment (sekali sahaja)
 
-Pilihan tambahan: **Edge TTS** (`npm run vo:edge`, suara `ms-MY-YasminNeural` / `ms-MY-OsmanNeural`). Ia perlukan internet ke Microsoft, tiada jaminan dan tiada lesen komersial yang jelas. Jangan guna untuk skrip sulit.
+Session Claude dalam cloud menyekat kebanyakan laman web. Untuk suara Edge, benarkan satu alamat:
 
-Kredit wajib bila guna suara AI: *Voice: Kecil TTS by Suarify, CC BY 4.0.*
+1. Dalam app Claude, buka **Code**, kemudian menu **environment** (ikon awan) dan tekan ikon gear pada environment anda (atau **Add environment**).
+2. Di **Network access** pilih **Limited** (biarkan *Allow package managers* bertanda).
+3. Di **Allowed domains** tambah: `speech.platform.bing.com`
+4. Simpan, kemudian mulakan session baharu.
+
+Tanpa langkah ini suara Kecil TTS (`yati`, `michael`) tetap berfungsi, kerana modelnya sudah ada dalam repo. Panduan rasmi: https://code.claude.com/docs/en/cloud-environments#network-access
+
+Sudah diuji dalam session cloud Claude Code (17 Dis 2026): keempat-empat suara dijana dalam beberapa saat, dan video 9:16 dengan suara, sari kata dan muzik dirender dalam kira-kira 30 saat.
+
+Arahan teknikal: `npm run vo:setup`, `npm run vo:check`, `npm run vo -- --script voiceover/demo.json --voice yasmin`, `npm run vo:record`, `npm run vo:sfx`. Lihat `.claude/skills/voiceover/SKILL.md`.
+
+Kredit wajib bila guna suara Kecil TTS: *Voice: Kecil TTS by Suarify, CC BY 4.0.*
 
 ## Tips
 
