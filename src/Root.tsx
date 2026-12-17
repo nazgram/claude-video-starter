@@ -3,6 +3,7 @@ import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 import { Promo } from "./Promo";
+import { SalesCompare } from "./SalesCompare";
 import { VoiceoverDemo, calculateVoMetadata, voDemoSchema } from "./vo/VoiceoverDemo";
 
 // Each <Composition> is an entry in the sidebar!
@@ -24,6 +25,25 @@ export const RemotionRoot: React.FC = () => {
           bgColor: "#FFF4E6",
           textColor: "#1B1B2F",
           accentColor: "#FF7A59",
+        }}
+      />
+      {/* Banding jualan 2025 vs 2026. Data sebenar diberi melalui --props (fail JSON), bukan di sini. */}
+      <Composition
+        id="SalesCompare"
+        component={SalesCompare}
+        durationInFrames={360}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          title: "Sales Performance 2025 vs 2026",
+          months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+          sales2025: [null, null, null, null, null, null, null, null, null, null, null, null],
+          sales2026: [null, null, null, null, null, null, null, null, null, null, null, null],
+          color2025: "#B8B8B8",
+          color2026: "#D32F2F",
+          bgColor: "#FFFFFF",
+          textColor: "#1B1B1B",
         }}
       />
       {/* Video dengan voice-over. Jana suara dulu: npm run vo -- --script voiceover/demo.json --voice yati */}
